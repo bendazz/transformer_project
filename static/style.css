@@ -1,0 +1,109 @@
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --border: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --positive: #22c55e;
+  --negative: #ef4444;
+  --neutral:  #3b82f6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+h1 { margin: 0 0 0.25rem; font-weight: 600; }
+.hint { color: var(--muted); margin: 0 0 1.5rem; }
+
+textarea {
+  width: 100%;
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  resize: vertical;
+}
+textarea:focus { outline: none; border-color: var(--accent); }
+
+button {
+  margin-top: 0.75rem;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.5; cursor: wait; }
+
+#cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  text-transform: capitalize;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.card.active[data-category="positive"] {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: var(--positive);
+  color: var(--positive);
+}
+.card.active[data-category="negative"] {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: var(--negative);
+  color: var(--negative);
+}
+.card.active[data-category="neutral"] {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: var(--neutral);
+  color: var(--neutral);
+}
+
+/* Default for any extra category students add (e.g. "sarcastic") */
+.card.active {
+  background: rgba(148, 163, 184, 0.15);
+  border-color: var(--muted);
+  color: var(--text);
+}
+
+.raw {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: var(--surface);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  min-height: 1em;
+}
